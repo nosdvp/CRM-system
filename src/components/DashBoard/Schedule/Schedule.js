@@ -63,7 +63,7 @@ const Schedule = () => {
   useEffect(() => {
     const fetchSchedule = async() => {
       try{
-        const copyDB = doc(db, 'schedule', weekId)
+        const copyDB = doc(db, 'schedules', weekId)
         const getData = await getDoc(copyDB)
         if(getData.exists()){
           setScheduleData(getData.data().data || {})
@@ -78,6 +78,23 @@ const Schedule = () => {
       fetchSchedule()
     }
   }, [weekId])
+
+  const weekDays = [];
+  for(let i = 0; i < 7; i++){
+    const d = new Date(startOfWeek)
+    d.setDate(startOfWeek.getDate() + i)
+
+    const dateString = d.toISOString().split('T')[0]
+
+    weekDays.push({
+      dateString: dateString,
+      dayName: d.toLocaleString('en-EN', {weekday: 'short'}).toUpperCase(),
+      dayNumber: d.getDate(),
+      isToday: d.toLocaleString() === new Date().toDateString()
+    })
+  }
+
+  
 
   return (
     <div className='scheduleWrapper'>
@@ -99,6 +116,34 @@ const Schedule = () => {
             className='blockTitleNav__nav_today'
             onClick={() => today()}
           >Today</button>
+        </div>
+      </div>
+
+      <div className='blockSchedule'>
+        <div className='blockSchedule__boxContent'>
+          <div className='blockSchedule__boxContent_header'>
+            <p className='blockSchedule__boxContent_header_worker'>Employee</p>
+            {weekDays.map((weekDays, index) => (
+              <div className='blockSchedule__boxContent_header_days'>
+                <p>{weekDays.dayName}</p>
+                <p>{weekDays.dayNumber}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className='blockSchedule__boxContent_content'>
+            {employees.map((employee) => (
+              <div className='blockSchedule__boxContent_content_nameEmployee'>
+                <div className='blockSchedule__boxContent_content_nameEmployee_circle'>
+                  <p>{employee.name.charAt(0)}</p>
+                </div>
+                <div>
+                  <p>{employee.name}</p>
+                  <p>{employee.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

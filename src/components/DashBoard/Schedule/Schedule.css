@@ -68,4 +68,77 @@
   border: 1px solid #3f3f46;
   color: white;
   transition: all 0.1s;
+}
+
+.blockSchedule {
+  width: 100%;
+  height: auto;
+  padding: 20px;
+}
+.blockSchedule__boxContent {
+  border: 2px solid #27272a;
+  background-color: #111113;
+  border-radius: 20px;
+}
+.blockSchedule__boxContent_header {
+  display: flex;
+}
+.blockSchedule__boxContent_header_worker {
+  color: #999;
+  height: 60px;
+  width: 20%;
+  display: flex;
+  align-items: center;
+  padding: 0px 20px;
+  border-bottom: 2px solid #27272a;
+  border-right: 2px solid #27272a;
+  font-weight: bold;
+}
+.blockSchedule__boxContent_header_days {
+  width: 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  border-bottom: 2px solid #27272a;
+  border-right: 2px solid #27272a;
+}
+.blockSchedule__boxContent_header_days p:nth-child(1) {
+  color: #6e6e7a;
+}
+.blockSchedule__boxContent_header_days:last-child {
+  border-right: none;
+}
+.blockSchedule__boxContent_content {
+  width: 19.35%;
+  border-right: 2px solid #27272a;
+}
+.blockSchedule__boxContent_content_nameEmployee {
+  color: white;
+  border-bottom: 2px solid #27272a;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+}
+.blockSchedule__boxContent_content_nameEmployee_circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #27272a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.blockSchedule__boxContent_content_nameEmployee_circle p {
+  margin-top: -1px;
+}
+.blockSchedule__boxContent_content_nameEmployee p:nth-child(1) {
+  color: white;
+  font-weight: bold;
+}
+.blockSchedule__boxContent_content_nameEmployee p:nth-child(2) {
+  color: #999;
 }/*# sourceMappingURL=Schedule.css.map */

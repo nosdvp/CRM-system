@@ -1,8 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './Tickets.css'
 import search from '../../../img/search.svg'
 import { auth, db } from '../../../firebase'
-import { doc, getDoc, setDoc, collection, addDoc } from 'firebase/firestore'
+import { doc, getDoc, setDoc, collection, getDocs } from 'firebase/firestore'
+import { onAuthStateChanged } from 'firebase/auth'
+import pencil from '../../../img/pencil.png' 
+import close from '../../../img/close.svg'
 
 const Tickets = () => {
 
@@ -11,6 +14,48 @@ const Tickets = () => {
 
   const [dropOpen, setDropOpen] = useState(false)
   const [selectedEmployee, setSelectedEmployee] = useState('All employees')
+
+  const [tickets, setTickets] = useState([]) 
+  const [getEmployee, setGetEmployee] = useState([])
+
+  const [detailTickets, setDetailTickets] = useState(false)
+  const [getInfoTickets, setGetInfoTickets] = useState([])
+
+    useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        try {
+          const ticketsSnapshot = await getDocs(collection(db, 'tickets'))
+          const allTickets = ticketsSnapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+          }))
+          const myTickets = allTickets.filter(ticket => ticket.authorUid === user.uid)
+
+          if (typeTickets === 'my') {
+            setTickets(myTickets)
+          } else {
+            setTickets(allTickets)
+          }
+
+          const usersSnapshot = await getDocs(collection(db, 'users'))
+          const allUsers = usersSnapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+          }))
+          const employeeNames = allUsers.map(emp => emp.name)
+          setGetEmployee(employeeNames)
+
+        } catch (error) {
+          console.log("Ошибка:", error.message)
+        }
+      } else {
+        console.log('Not User')
+      }
+    })
+    
+    return () => unsubscribe()
+  }, [typeTickets])
 
   return (
     <div className='ticketsWrapper'>
@@ -66,7 +111,7 @@ const Tickets = () => {
 
               {dropOpen && (
                 <div className='searchCustomer__dropBox'>
-                  {['All employees', 'Andrii', 'John', 'Anna'].map((employee) => (
+                  {getEmployee.map((employee) => (
                     <button
                       key={employee}
                       onClick={() => {
@@ -83,7 +128,103 @@ const Tickets = () => {
             </div>
           ) : null}
         </div>
+
+        {typeTickets === 'all' ? (
+          <div className='ticketList'>
+            <div className='ticketList__header'>
+              <div>LEAD EMAIL</div>
+              <div>AGENT</div>
+              <div>PREVIEW</div>
+              <div>STATUS</div>
+              <div>DATE</div>
+              <div></div>
+            </div>
+
+            <div className='ticketList__content'>
+              {tickets.map((item) => (
+                <>
+                  <div className='ticketList__content_leadEmail'>{item.leadEmail}</div>
+                  <div className='ticketList__content_manager'>{item.authorId}</div>
+                  <div className='ticketList__content_leadQuestion'>{item.leadQuestion}</div>
+                  <div className='ticketList__content_blockStatus'>
+                    <div className={item.ticketStatus === 'hold' ? 'ticketList__content_blockStatus_hold' : 'ticketList__content_blockStatus_resolved'}><div className={item.ticketStatus === 'hold' ? 'ticketList__content_blockStatus_hold_circle' : 'ticketList__content_blockStatus_resolved_circle'}></div><span>{item.ticketStatus}</span></div>
+                  </div>
+                  <div>{item.createdAt ? new Date(item.createdAt.seconds * 1000).toLocaleDateString() : 'No date'}</div>
+                  <div className='ticketList__content_imgBlock'>
+                    <img onClick={() => {
+                        setDetailTickets(true)
+                        setGetInfoTickets(item)
+                      }}
+                      src={pencil}/>
+                  </div>
+                </>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className='ticketList'>
+            <div className='ticketList__header'>
+              <div>LEAD EMAIL</div>
+              <div>AGENT</div>
+              <div>PREVIEW</div>
+              <div>STATUS</div>
+              <div>DATE</div>
+              <div></div>
+            </div>
+
+            <div className='ticketList__content'>
+              {tickets.map((item) => (
+                <>
+                  <div>{item.leadEmail}</div>
+                  <div>{item.authorId}</div>
+                  <div>{item.leadQuestion}</div>
+                  <div>{item.ticketStatus}</div>
+                  <div>{item.createdAt ? new Date(item.createdAt.seconds * 1000).toLocaleDateString() : 'No date'}</div>
+                  <div></div>
+                </>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
+      {detailTickets === true ? (
+        <div className='detailsTickets'>
+          <div className='detailsTickets__wrapperBlock'>
+            <div className='detailsTickets__wrapperBlock_titleBlock'>
+              <div className='detailsTickets__wrapperBlock_titleBlock_title'>Tickets - {getInfoTickets.leadEmail}</div>
+              <img className='detailsTickets__wrapperBlock_titleBlock_close' src={close} onClick={() => setDetailTickets(false)}/>
+            </div>
+            <div className='detailsTickets__wrapperBlock_descriptionBlock'>
+
+              <div className='detailsTickets__wrapperBlock_descriptionBlock_firstLine'>
+                <div className='detailsTickets__wrapperBlock_descriptionBlock_firstLine_leadEmail'>
+                  <div>Lead email</div>
+                  <div>{getInfoTickets.leadEmail}</div>
+                </div>
+                <div className='detailsTickets__wrapperBlock_descriptionBlock_firstLine_agentName'>
+                  <div>Assigned agent</div>
+                  <div>{getInfoTickets.authorId}</div>
+                </div>
+              </div>
+
+              <div className='detailsTickets__wrapperBlock_descriptionBlock_secondLine'>
+                <div className='detailsTickets__wrapperBlock_descriptionBlock_secondLine_created'>
+                  <div>Created</div>
+                  <div>{getInfoTickets.createdAt ? new Date(getInfoTickets.createdAt.seconds * 1000).toLocaleDateString('en-ES', {year: 'numeric', day: 'numeric', month:'short'}) : 'No date'}</div>
+                </div>
+                <div className='detailsTickets__wrapperBlock_descriptionBlock_secondLine_update'>
+                  <div>Last update</div>
+                  <div>{getInfoTickets.authorId}</div>
+                </div>
+              </div>
+            </div>
+            <div className='detailsTickets__wrapperBlock_confirmBlock'>
+              <button onClick={() => setDetailTickets(false)}>Cancel</button>
+              <button>Save changes</button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   )
 }

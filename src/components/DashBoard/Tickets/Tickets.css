@@ -1,6 +1,7 @@
 .ticketsWrapper {
   width: 100%;
   height: auto;
+  position: relative;
 }
 
 .blockTitle {
@@ -251,6 +252,22 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
   z-index: 10;
 }
+.searchCustomer__dropBox::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.searchCustomer__dropBox::-webkit-scrollbar-track {
+  background: #111113;
+  border-radius: 4px;
+}
+.searchCustomer__dropBox::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+  border: 2px solid #111113;
+}
+.searchCustomer__dropBox::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
 .searchCustomer__dropBox button {
   width: 100%;
   min-height: 38px;
@@ -267,4 +284,227 @@
 .searchCustomer__dropBox button:hover {
   background-color: #27272a;
   color: #f97316;
+}
+
+.ticketList {
+  width: 100%;
+  height: 450px;
+  border-radius: 10px;
+  border: 2px solid #27272a;
+  margin-top: 30px;
+}
+.ticketList__header {
+  width: 100%;
+  height: 50px;
+  border-bottom: 2px solid #27272a;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.5fr 0.5fr 0.5fr 0.3fr;
+  padding: 0px 20px;
+}
+.ticketList__header div {
+  color: #7d7d84;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+.ticketList__content {
+  width: 100%;
+  height: 50px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.5fr 0.5fr 0.5fr 0.3fr;
+  padding: 0px 20px;
+  margin-bottom: 20px;
+}
+.ticketList__content_leadEmail, .ticketList__content_manager {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  color: white;
+  font-size: 17px;
+}
+.ticketList__content_leadQuestion {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  color: #7d7d84;
+  font-size: 17px;
+}
+.ticketList__content_blockStatus {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+}
+.ticketList__content_blockStatus_hold, .ticketList__content_blockStatus_resolved {
+  padding: 3px 10px;
+  background-color: #302016;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 70px;
+  color: #f97316;
+  border-radius: 5px;
+  height: 30px;
+}
+.ticketList__content_blockStatus_hold span, .ticketList__content_blockStatus_resolved span {
+  margin-top: -3px;
+}
+.ticketList__content_blockStatus_hold_circle, .ticketList__content_blockStatus_resolved_circle {
+  width: 7px;
+  height: 7px;
+  background-color: #f97316;
+  border-radius: 50%;
+}
+.ticketList__content_blockStatus_resolved {
+  background-color: #15282c;
+  color: #22d3ee;
+  width: 100px;
+}
+.ticketList__content_blockStatus_resolved_circle {
+  width: 7px;
+  height: 7px;
+  background-color: #22d3ee;
+  border-radius: 50%;
+}
+.ticketList__content_imgBlock {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ticketList__content_imgBlock:hover {
+  transform: scale(1.05);
+  transition: all 0.1s;
+}
+.ticketList__content_imgBlock:active {
+  transform: scale(0.95);
+  transition: all 0.1s;
+}
+.ticketList__content_imgBlock img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #27272a;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+.detailsTickets {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.detailsTickets__wrapperBlock {
+  width: 550px;
+  height: 600px;
+  border: 1px solid #27272a;
+  background-color: #141416;
+  border-radius: 20px;
+}
+.detailsTickets__wrapperBlock_titleBlock {
+  width: 100%;
+  height: 70px;
+  border-bottom: 1px solid #27272a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.detailsTickets__wrapperBlock_titleBlock_title {
+  color: white;
+  padding: 0 30px;
+  font-size: 18px;
+}
+.detailsTickets__wrapperBlock_titleBlock_close {
+  color: #707079;
+  padding: 0px 30px;
+  cursor: pointer;
+}
+.detailsTickets__wrapperBlock_titleBlock_close:hover {
+  transform: scale(1.1);
+  transition: all 0.1s;
+}
+.detailsTickets__wrapperBlock_titleBlock_close:active {
+  transform: scale(0.95);
+  transition: all 0.1s;
+}
+.detailsTickets__wrapperBlock_descriptionBlock {
+  width: 100%;
+  height: 460px;
+  overflow-y: scroll;
+  padding: 20px 30px;
+}
+.detailsTickets__wrapperBlock_descriptionBlock_firstLine, .detailsTickets__wrapperBlock_descriptionBlock_secondLine {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+.detailsTickets__wrapperBlock_descriptionBlock_firstLine_leadEmail div:nth-child(1), .detailsTickets__wrapperBlock_descriptionBlock_firstLine_agentName div:nth-child(1), .detailsTickets__wrapperBlock_descriptionBlock_firstLine_created div:nth-child(1), .detailsTickets__wrapperBlock_descriptionBlock_firstLine_update div:nth-child(1), .detailsTickets__wrapperBlock_descriptionBlock_secondLine_leadEmail div:nth-child(1), .detailsTickets__wrapperBlock_descriptionBlock_secondLine_agentName div:nth-child(1), .detailsTickets__wrapperBlock_descriptionBlock_secondLine_created div:nth-child(1), .detailsTickets__wrapperBlock_descriptionBlock_secondLine_update div:nth-child(1) {
+  color: #5e5e65;
+  margin-bottom: 5px;
+}
+.detailsTickets__wrapperBlock_descriptionBlock_firstLine_leadEmail div:nth-child(2), .detailsTickets__wrapperBlock_descriptionBlock_firstLine_agentName div:nth-child(2), .detailsTickets__wrapperBlock_descriptionBlock_firstLine_created div:nth-child(2), .detailsTickets__wrapperBlock_descriptionBlock_firstLine_update div:nth-child(2), .detailsTickets__wrapperBlock_descriptionBlock_secondLine_leadEmail div:nth-child(2), .detailsTickets__wrapperBlock_descriptionBlock_secondLine_agentName div:nth-child(2), .detailsTickets__wrapperBlock_descriptionBlock_secondLine_created div:nth-child(2), .detailsTickets__wrapperBlock_descriptionBlock_secondLine_update div:nth-child(2) {
+  color: white;
+  font-size: 18px;
+}
+.detailsTickets__wrapperBlock_descriptionBlock_firstLine_update, .detailsTickets__wrapperBlock_descriptionBlock_secondLine_update {
+  margin-right: 28px;
+}
+.detailsTickets__wrapperBlock_confirmBlock {
+  width: 100%;
+  height: 70px;
+  border-top: 1px solid #27272a;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  padding: 0px 30px;
+  gap: 20px;
+}
+.detailsTickets__wrapperBlock_confirmBlock button:nth-child(1) {
+  width: 100px;
+  height: 40px;
+  background-color: transparent;
+  cursor: pointer;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  color: #6f6f75;
+  font-size: 18px;
+}
+.detailsTickets__wrapperBlock_confirmBlock button:nth-child(1):hover {
+  transform: scale(1.05);
+  transition: all 0.1s;
+}
+.detailsTickets__wrapperBlock_confirmBlock button:nth-child(1):active {
+  transform: scale(0.95);
+  transition: all 0.1s;
+}
+.detailsTickets__wrapperBlock_confirmBlock button:nth-child(2) {
+  width: 150px;
+  height: 40px;
+  background-color: #f47821;
+  cursor: pointer;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  color: white;
+  font-size: 18px;
+}
+.detailsTickets__wrapperBlock_confirmBlock button:nth-child(2):hover {
+  transform: scale(1.05);
+  transition: all 0.1s;
+}
+.detailsTickets__wrapperBlock_confirmBlock button:nth-child(2):active {
+  transform: scale(0.95);
+  transition: all 0.1s;
 }/*# sourceMappingURL=Tickets.css.map */

@@ -64,7 +64,10 @@ const Home = () => {
         ticketStatus: ticketStatus,
         leadQuestion: leadQuestion,
         resolveQuestion: resolveQuestion,
-        reasonHold: reasonHold
+        reasonHold: reasonHold,
+        authorId: name,
+        createdAt: new Date(),
+        authorUid: auth.currentUser?.uid
       })
     }catch(error){
       console.log(error.message)

@@ -107,8 +107,63 @@ const DashBoard = () => {
             </div>
           </>
         </div>
-      ) : role === 'teamLead' ? (
-        <></>
+      ) : role === 'Team Lead' ? (
+        <div className='wrapperDashboard'>
+          <div className='wrapperDashboard__nav'>
+            <div className='wrapperDashboard__nav_navBlock'>
+              <div className='wrapperDashboard__nav_navBlock_title'>
+                <img src={logo}/>
+                <h1>SYNCA</h1>
+              </div>
+
+              <div className={activeChapter === 'home' ? 'wrapperDashboard__nav_navBlock_homeActive' : 'wrapperDashboard__nav_navBlock_homeInactive'} onClick={() => setActiveChapter('home')}>
+                <div className={activeChapter === 'home' ? 'wrapperDashboard__nav_navBlock_homeActive_activeIMG' : 'wrapperDashboard__nav_navBlock_homeInactive_inactiveIMG'}></div>
+                <p>Home</p>
+              </div>
+
+              <div className={activeChapter === 'tickets' ? 'wrapperDashboard__nav_navBlock_ticketsActive' : 'wrapperDashboard__nav_navBlock_ticketsInactive'} onClick={() => setActiveChapter('tickets')}>
+                <div className={activeChapter === 'tickets' ? 'wrapperDashboard__nav_navBlock_ticketsActive_activeIMG' : 'wrapperDashboard__nav_navBlock_ticketsInactive_inactiveIMG'}></div>
+                <p>Tickets</p>
+              </div>
+
+              <div className={activeChapter === 'schedule' ? 'wrapperDashboard__nav_navBlock_scheduleActive' : 'wrapperDashboard__nav_navBlock_scheduleInactive'} onClick={() => setActiveChapter('schedule')}>
+                <div className={activeChapter === 'schedule' ? 'wrapperDashboard__nav_navBlock_scheduleActive_activeIMG' : 'wrapperDashboard__nav_navBlock_scheduleInactive_inactiveIMG'}></div>
+                <p>Schedule</p>
+              </div>
+            </div>
+
+
+            <div className='wrapperDashboard__nav_nameLogout'>
+              <div className='wrapperDashboard__nav_nameLogout_employee'>
+              <div className='wrapperDashboard__nav_nameLogout_employee_shortName'>
+                <p>{employeeName.charAt(0)}</p>
+              </div>
+              <div className='wrapperDashboard__nav_nameLogout_employee_fullNamePossition'>
+                <p className='wrapperDashboard__nav_nameLogout_employee_fullNamePossition_name'>{employeeName}</p>
+                <p className='wrapperDashboard__nav_nameLogout_employee_fullNamePossition_position'>{role}</p>
+              </div>
+            </div>
+
+            <button
+              className='wrapperDashboard__nav_nameLogout_logout'
+              onClick={() => logout()}
+            >Log Out</button>
+
+            </div>
+          </div>
+
+          <>
+            <div className='content'>
+              {activeChapter === 'home' ? (
+                <Home/>
+              ) : activeChapter === 'tickets' ? (
+                <Tickets/>
+              ) : activeChapter === 'schedule' ? (
+                <Schedule/>
+              ) : null}
+            </div>
+          </>
+        </div>
       ) : null}
       </>
   )

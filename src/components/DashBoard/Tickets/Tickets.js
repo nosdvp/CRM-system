@@ -217,6 +217,15 @@ const Tickets = () => {
                   <div>{getInfoTickets.authorId}</div>
                 </div>
               </div>
+
+              <div className='detailsTickets__wrapperBlock_descriptionBlock_status'>
+                <button>Hold</button>
+                <button>Resolved</button>
+              </div>
+
+              <div className='detailsTickets__wrapperBlock_descriptionBlock_status_leadQuestion'>
+                <textarea>{getInfoTickets.leadQuestion}</textarea>
+              </div>
             </div>
             <div className='detailsTickets__wrapperBlock_confirmBlock'>
               <button onClick={() => setDetailTickets(false)}>Cancel</button>

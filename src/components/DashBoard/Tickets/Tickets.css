@@ -1,3 +1,4 @@
+@charset "UTF-8";
 .ticketsWrapper {
   width: 100%;
   height: auto;
@@ -461,6 +462,23 @@
 }
 .detailsTickets__wrapperBlock_descriptionBlock_firstLine_update, .detailsTickets__wrapperBlock_descriptionBlock_secondLine_update {
   margin-right: 28px;
+}
+.detailsTickets__wrapperBlock_descriptionBlock_status {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.detailsTickets__wrapperBlock_descriptionBlock_leadQuestion {
+  width: 600px; /* или 100%, но с max-width */
+  max-width: 90vw;
+  padding: 20px;
+}
+.detailsTickets__wrapperBlock_descriptionBlock_leadQuestion textarea {
+  width: 100%;
+  height: 50px;
+  color: white;
 }
 .detailsTickets__wrapperBlock_confirmBlock {
   width: 100%;

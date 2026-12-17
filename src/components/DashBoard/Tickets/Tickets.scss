@@ -480,16 +480,65 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-            }
-            &_leadQuestion{
-                width: 600px;        /* или 100%, но с max-width */
-    max-width: 90vw;
-    padding: 20px;
-                textarea{
-                    width: 100%;
+                margin-bottom: 30px;
+                &_holdActive,
+                &_holdInactive,
+                &_resolvedActive,
+                &_resolvedInactive{
+                    width: 45%;
                     height: 50px;
-                    color: white;
+                    border-radius: 10px;
+                    color: #97979f;
+                    background-color: #09090b;
+                    border: 1px solid #27272a;
+                    font-size: 17px;
+                    cursor: pointer;
+                    transition: all 0.1s;
+                    &:hover{
+                        transform: scale(1.05);
+                        transition: all 0.1s;
+                    }
+                    :active{
+                        transform: scale(0.95);
+                        transition: all 0.1s;
+                    }
                 }
+                &_holdActive{
+                    background-color: #2b1e16;
+                    border: 1px solid #f97316;
+                    color: #f97316;
+                }
+                &_resolvedActive{
+                    background-color: #15282c;
+                    border: 1px solid #22d3ee;
+                    color: #22d3ee;
+                }
+            }
+            &_leadQuestion,
+            &_result,
+            &_nextStep{
+                width: 100%;
+                margin-bottom: 20px;
+                &_title{
+                    font-size: 16px;
+                    color: #9797a0;
+                    margin-bottom: 10px;
+                }
+                &_text{
+                    height: 70px;
+                    width: 100%;
+                    font-size: 16px;
+                    padding: 10px;
+                    border-radius: 5px;
+                }
+            }
+            &_line{
+                width: 100%;
+                border: 1px solid #27272a;
+                margin-top: 30px;
+            }
+            &_history{
+                
             }
         }
         &_confirmBlock{

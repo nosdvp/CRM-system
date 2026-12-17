@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import './Tickets.css'
 import search from '../../../img/search.svg'
 import { auth, db } from '../../../firebase'
-import { doc, getDoc, setDoc, collection, getDocs } from 'firebase/firestore'
+import { doc, getDoc, setDoc, collection, getDocs, updateDoc } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
 import pencil from '../../../img/pencil.png' 
 import close from '../../../img/close.svg'
@@ -56,6 +56,19 @@ const Tickets = () => {
     
     return () => unsubscribe()
   }, [typeTickets])
+
+  const changeTicketStatus = async(newStatus) => {
+    const update = {...getInfoTickets, ticketStatus: newStatus}
+    setGetInfoTickets(update)
+    setTickets(prev => prev.map(t => t.id === getInfoTickets.id ? update : t))
+    try{
+      await updateDoc(doc(db, 'tickets', getInfoTickets.id), {
+        ticketStatus: newStatus,
+      })
+    }catch(error){
+      console.log(error.masseage)
+    }
+  }
 
   return (
     <div className='ticketsWrapper'>
@@ -219,13 +232,32 @@ const Tickets = () => {
               </div>
 
               <div className='detailsTickets__wrapperBlock_descriptionBlock_status'>
-                <button>Hold</button>
-                <button>Resolved</button>
+                <button onClick={() => changeTicketStatus('hold')} className={getInfoTickets.ticketStatus === 'hold' ? 'detailsTickets__wrapperBlock_descriptionBlock_status_holdActive' : 'detailsTickets__wrapperBlock_descriptionBlock_status_holdInactive'}>Hold</button>
+                <button onClick={() => changeTicketStatus('resolved')} className={getInfoTickets.ticketStatus === 'resolved' ? 'detailsTickets__wrapperBlock_descriptionBlock_status_resolvedActive' : 'detailsTickets__wrapperBlock_descriptionBlock_status_resolvedInactive'}>Resolved</button>
               </div>
 
-              <div className='detailsTickets__wrapperBlock_descriptionBlock_status_leadQuestion'>
-                <textarea>{getInfoTickets.leadQuestion}</textarea>
+              <div className='detailsTickets__wrapperBlock_descriptionBlock_leadQuestion'>
+                <div className='detailsTickets__wrapperBlock_descriptionBlock_leadQuestion_title'>What did the lead write / ask?</div>
+                <textarea className='detailsTickets__wrapperBlock_descriptionBlock_leadQuestion_text'>{getInfoTickets.leadQuestion}</textarea>
               </div>
+
+              <div className='detailsTickets__wrapperBlock_descriptionBlock_result'>
+                <div className='detailsTickets__wrapperBlock_descriptionBlock_result_title'>What was done / result</div>
+                <textarea className='detailsTickets__wrapperBlock_descriptionBlock_result_text'>{getInfoTickets.resolveQuestion}</textarea>
+              </div>
+
+              {getInfoTickets.ticketStatus === 'hold' ? (
+                <>
+                  <div className='detailsTickets__wrapperBlock_descriptionBlock_nextStep'>
+                    <div className='detailsTickets__wrapperBlock_descriptionBlock_nextStep_title'>What did the lead write / ask?</div>
+                    <textarea className='detailsTickets__wrapperBlock_descriptionBlock_nextStep_text'></textarea>
+                  </div>
+
+                  <div className='detailsTickets__wrapperBlock_descriptionBlock_line'></div>
+
+                  <div className='detailsTickets__wrapperBlock_descriptionBlock_history'></div>
+                </>
+              ) : null}
             </div>
             <div className='detailsTickets__wrapperBlock_confirmBlock'>
               <button onClick={() => setDetailTickets(false)}>Cancel</button>

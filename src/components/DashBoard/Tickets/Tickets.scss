@@ -449,6 +449,26 @@
             height: 460px;
             overflow-y: scroll;
             padding: 20px 30px;
+            &::-webkit-scrollbar{
+                width: 8px;
+            }
+            &::-webkit-scrollbar-track{
+                background: transparent;
+                border-radius: 4px;
+            }
+            &::-webkit-scrollbar-thumb{
+                background: #27272a;
+                border-radius: 4px;
+                border: 2px solid transparent;
+                background-clip: padding-box;
+            }
+            &::-webkit-scrollbar-thumb:hover{
+                background: #f97316;
+                background-clip: padding-box;
+            }
+            &::-webkit-scrollbar-thumb:active{
+                background: #ea580c;
+            }
             &_firstLine,
             &_secondLine{
                 width: 100%;
@@ -530,6 +550,13 @@
                     font-size: 16px;
                     padding: 10px;
                     border-radius: 5px;
+                    border: 1px solid #27272a;
+                    background-color: #09090b;
+                    color: white;
+                    outline: none;
+                    &:focus{
+                        border: 1px solid #f97316;
+                    }
                 }
             }
             &_line{
@@ -538,7 +565,134 @@
                 margin-top: 30px;
             }
             &_history{
-                
+                color: #a0a0a9;
+                margin-top: 30px;
+                font-weight: bold;
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+            &_firstCommentBlock{
+                display: flex;
+                align-items: center;
+                justify-content: start;
+                gap: 20px;
+                margin-bottom: 25px;
+                &_circle{
+                    width: 20px;
+                    height: 20px;
+                    border-radius: 50%;
+                    border: 2px solid #f97316;
+                    background-color: #362216;
+                }
+                &_lineUnderCircle{
+                    margin: 0 auto;
+                    height: 48px;
+                    width: 2px;
+                    background-color: red;
+                }
+                &_descriptionTickets{
+                    color: white;
+                    margin-bottom: 5px;
+                }
+                &_action{
+                    color: #707079;
+                    margin-bottom: 5px;
+                }
+                &_author{
+                    color: #44444b;
+                }
+            }
+            &_addNote{
+                display: flex;
+                flex-direction: column;
+                gap: 30px;
+                &_item{
+                    display: flex;
+                    align-items: flex-start;
+                    justify-content: space-between;
+                    gap: 16px;
+                    &_left{
+                        display: flex;
+                        align-items: flex-start;
+                        gap: 16px;
+                    }
+                }
+                &_indicate{
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    &_circle{
+                        width: 20px;
+                        height: 20px;
+                        border-radius: 50%;
+                        border: 2px solid #3f3f46;
+                        background-color: #27272a;
+                    }
+                    &_line {
+                        margin: 0 auto;
+                        height: 50px;
+                        width: 2px;
+                        background-color: red;
+                    }
+                }
+                &_desckBlock{
+                    &_title{
+                        color: white;
+                        margin-bottom: 5px;
+                    }
+                    &_text{
+                        color: #707079;
+                        margin-bottom: 5px;
+                    }
+                    &_author{
+                        color: #44444b;
+                    }
+                }
+                &_time{
+                    color: white;
+                    white-space: nowrap;
+                }
+                &_resolved{
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-top: 20px;
+                    &_infoBlock{
+                        display: flex;
+                        gap: 20px;
+                        &_indicate{
+                            &_circle{
+                                width: 20px;
+                                height: 20px;
+                                border-radius: 50%;
+                                border: 2px solid #22d3ee;
+                                background-color: #22d3ee40;
+                            }
+                            &_line{
+                                width: 2px;
+                                height: 50px;
+                                background-color: #22d3ee;
+                                margin: 0 auto;
+                            }
+                        }
+                        &_resolvedinfo{
+                            &_title{
+                                color: #22d3ee;
+                                margin-bottom: 5px;
+                                font-size: 18px;
+                            }
+                            &_text{
+                                color: #707079;
+                                margin-bottom: 5px;
+                                font-size: 16px;
+                            }
+                            &_name{
+                                color: #44444b;
+                            }
+                        }
+                    }
+                }
             }
         }
         &_confirmBlock{

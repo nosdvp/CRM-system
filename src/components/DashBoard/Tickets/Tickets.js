@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import './Tickets.css'
 import search from '../../../img/search.svg'
 import { auth, db } from '../../../firebase'
-import { doc, getDoc, setDoc, collection, getDocs, updateDoc } from 'firebase/firestore'
+import { doc, getDoc, setDoc, collection, getDocs, updateDoc, arrayUnion } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
 import pencil from '../../../img/pencil.png' 
 import close from '../../../img/close.svg'
@@ -20,6 +20,7 @@ const Tickets = () => {
 
   const [detailTickets, setDetailTickets] = useState(false)
   const [getInfoTickets, setGetInfoTickets] = useState([])
+  const [saveTicketsUpdate, setSaveTicketsUpdate] = useState('')
 
     useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
@@ -67,6 +68,24 @@ const Tickets = () => {
       })
     }catch(error){
       console.log(error.masseage)
+    }
+  }
+
+  const saveTickets = async() => {
+
+    const newComment = {
+      text: saveTicketsUpdate,
+      createdAt: new Date()
+    }
+
+    const addUpdateTickets = {...getInfoTickets, update: [...(getInfoTickets.update), newComment]}
+    setGetInfoTickets(addUpdateTickets)
+    try{
+      await updateDoc(doc(db, 'tickets', getInfoTickets.id), {
+        update: arrayUnion(newComment)
+      })  
+    }catch(error){
+      console.log(error.message)
     }
   }
 
@@ -247,21 +266,84 @@ const Tickets = () => {
               </div>
 
               {getInfoTickets.ticketStatus === 'hold' ? (
-                <>
-                  <div className='detailsTickets__wrapperBlock_descriptionBlock_nextStep'>
-                    <div className='detailsTickets__wrapperBlock_descriptionBlock_nextStep_title'>What did the lead write / ask?</div>
-                    <textarea className='detailsTickets__wrapperBlock_descriptionBlock_nextStep_text'></textarea>
+                <div className='detailsTickets__wrapperBlock_descriptionBlock_nextStep'>
+                  <div className='detailsTickets__wrapperBlock_descriptionBlock_nextStep_title'>What did the lead write / ask?</div>
+                  <textarea 
+                    className='detailsTickets__wrapperBlock_descriptionBlock_nextStep_text' 
+                    value={saveTicketsUpdate}
+                    onChange={(e) => setSaveTicketsUpdate(e.target.value)}
+                  ></textarea>
+                </div>
+              ) : null}
+                <div className='detailsTickets__wrapperBlock_descriptionBlock_line'></div>
+
+                <div className='detailsTickets__wrapperBlock_descriptionBlock_history'>Change History</div>
+
+                <div className='detailsTickets__wrapperBlock_descriptionBlock_firstCommentBlock'>
+                  <div>
+                    <div className='detailsTickets__wrapperBlock_descriptionBlock_firstCommentBlock_circle'></div>
+                    <div className='detailsTickets__wrapperBlock_descriptionBlock_firstCommentBlock_lineUnderCircle'></div>
                   </div>
 
-                  <div className='detailsTickets__wrapperBlock_descriptionBlock_line'></div>
+                  <div>
+                    <div className='detailsTickets__wrapperBlock_descriptionBlock_firstCommentBlock_descriptionTickets'>Status changed to Hold</div>
+                    <div className='detailsTickets__wrapperBlock_descriptionBlock_firstCommentBlock_action'>Moved to Hold</div>
+                    <div className='detailsTickets__wrapperBlock_descriptionBlock_firstCommentBlock_author'>{getInfoTickets.authorId}</div>
+                  </div>
+                </div>
 
-                  <div className='detailsTickets__wrapperBlock_descriptionBlock_history'></div>
-                </>
-              ) : null}
+                <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote'>
+                  {getInfoTickets.update.map((item) => (
+                    <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_item'>
+                      <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_item_left'>
+                        <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_indicate'>
+                          <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_indicate_circle'></div>
+                          <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_indicate_line'></div>
+                        </div>
+                        <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_desckBlock'>
+                          <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_desckBlock_title'>Note added</div>
+                          <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_desckBlock_text'>{item.text}</div>
+                          <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_desckBlock_author'>{getInfoTickets.authorId}</div>
+                        </div>
+                      </div>
+
+                      <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_time'>
+                        {item.createdAt
+                          ? new Date(item.createdAt).toLocaleDateString('en-ES', {
+                              year: 'numeric',
+                              month: 'short',
+                              day: 'numeric',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })
+                          : null}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {getInfoTickets.ticketStatus === 'resolved' ? (
+                  <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_resolved'>
+                    <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_resolved_infoBlock'>
+                      <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_resolved_infoBlock_indicate'>
+                        <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_resolved_infoBlock_indicate_circle'></div>
+                        <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_resolved_infoBlock_indicate_line'></div>
+                      </div>
+                      <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_resolved_infoBlock_resolvedinfo'>
+                        <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_resolved_infoBlock_resolvedinfo_title'>Resolved</div>
+                        <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_resolved_infoBlock_resolvedinfo_text'>text</div>
+                        <div className='detailsTickets__wrapperBlock_descriptionBlock_addNote_resolved_infoBlock_resolvedinfo_name'>{getInfoTickets.authorId}</div>
+                      </div>
+                    </div>
+
+                    
+                  </div>
+                ) : null}
+              
             </div>
             <div className='detailsTickets__wrapperBlock_confirmBlock'>
               <button onClick={() => setDetailTickets(false)}>Cancel</button>
-              <button>Save changes</button>
+              <button onClick={() => saveTickets()}>Save changes</button>
             </div>
           </div>
         </div>

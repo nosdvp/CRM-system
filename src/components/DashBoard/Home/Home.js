@@ -67,7 +67,7 @@ const Home = () => {
         reasonHold: reasonHold,
         authorId: name,
         createdAt: new Date(),
-        authorUid: auth.currentUser?.uid
+        authorUid: auth.currentUser?.uid 
       })
     }catch(error){
       console.log(error.message)
